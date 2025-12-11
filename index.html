@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yöresel | Anadolu'nun Lezzet Hazineleri</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-store-alt"></i>
+                </div>
+                <span>Yöresel</span>
+            </a>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active" data-section="home">Ana Sayfa</a>
+                <a href="#regions" class="nav-link" data-section="regions">Yöreler</a>
+                <a href="#bestsellers" class="nav-link" data-section="bestsellers">En Çok Satanlar</a>
+                <a href="#products" class="nav-link" data-section="products">Ürünler</a>
+                <a href="#about" class="nav-link" data-section="about">Hakkımızda</a>
+                <a href="#contact" class="nav-link" data-section="contact">İletişim</a>
+            </div>
+            
+            <div class="nav-actions">
+                <div class="search-box">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Ürün ara...">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                
+                <div class="nav-icon" id="favoritesBtn" title="Favoriler">
+                    <i class="fas fa-heart"></i>
+                    <span class="badge" id="favoritesBadge">0</span>
+                </div>
+                
+                <div class="nav-icon" id="cartBtn" title="Sepet">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="badge" id="cartBadge">0</span>
+                </div>
+                
+                <div class="nav-icon" id="userBtn" title="Hesabım">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                
+                <button class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content (Original Pages - Kept As Is) -->
+    <main id="mainContent">
+        <!-- Home Section -->
+        <section class="hero-section" id="home">
+            <div class="hero-content">
+                <h1 class="hero-title">Anadolu'nun <span>Lezzet Hazineleri</span></h1>
+                <p class="hero-subtitle">7 bölge, 81 il, binlerce yıllık mutfak kültürü... Türkiye'nin en özel yöresel ürünleri artık kapınızda.</p>
+                
+                <div class="hero-cta">
+                    <button class="btn btn-primary" onclick="scrollToSection('products')">
+                        <i class="fas fa-shopping-bag"></i> Hemen Alışverişe Başla
+                    </button>
+                    <button class="btn btn-outline" onclick="scrollToSection('regions')">
+                        <i class="fas fa-compass"></i> Yöreleri Keşfet
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Regions Section -->
+        <section class="section" id="regions">
+            <div class="section-header">
+                <h2 class="section-title">Türkiye'nin Yöreleri</h2>
+                <p class="section-subtitle">Her bölgenin kendine has lezzetlerini keşfedin, damak zevkinize göre seçin</p>
+            </div>
+            
+            <div class="regions-grid" id="regionsGrid">
+                <!-- Region cards will be loaded by JS -->
+            </div>
+        </section>
+
+        <!-- Bestsellers Section -->
+        <section class="section bestsellers-section" id="bestsellers">
+            <div class="section-header">
+                <h2 class="section-title">En Çok Satanlar</h2>
+                <p class="section-subtitle">Müşterilerimizin en çok tercih ettiği yöresel lezzetler</p>
+            </div>
+            
+            <div class="carousel-container">
+                <button class="carousel-btn carousel-prev" id="carouselPrev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- Carousel items will be loaded by JS -->
+                </div>
+                
+                <button class="carousel-btn carousel-next" id="carouselNext">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Promo Banner -->
+        <section class="promo-banner">
+            <div class="promo-content">
+                <h2 class="promo-title">İlk Alışverişe Özel %20 İndirim</h2>
+                <p class="promo-text">Kampanya kodu: <strong>YORESEL20</strong> ile ilk siparişinizde %20 indirim fırsatını kaçırmayın!</p>
+                
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="days">03</span>
+                        <span class="countdown-label">Gün</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="hours">12</span>
+                        <span class="countdown-label">Saat</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="minutes">45</span>
+                        <span class="countdown-label">Dakika</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="seconds">30</span>
+                        <span class="countdown-label">Saniye</span>
+                    </div>
+                </div>
+                
+                <button class="btn btn-outline" onclick="scrollToSection('products')">
+                    <i class="fas fa-gift"></i> Hemen Kullan
+                </button>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="section" id="products">
+            <div class="section-header">
+                <h2 class="section-title">Tüm Ürünlerimiz</h2>
+                <p class="section-subtitle">Pinterest tarzı düzenle keşfedin, beğendiğiniz ürünleri favorilere ekleyin</p>
+            </div>
+            
+            <div class="masonry-grid" id="productsGrid">
+                <!-- Masonry items will be loaded by JS -->
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section" id="about">
+            <div class="section-header">
+                <h2 class="section-title">Hakkımızda</h2>
+                <p class="section-subtitle">Yöresel'in hikayesi ve değerleri</p>
+            </div>
+            
+            <div class="about-section">
+                <div class="about-content">
+                    <p class="about-text">
+                        Yöresel olarak, Türkiye'nin dört bir yanındaki küçük üreticilerin el emeği göz nuru ürünlerini sizlere ulaştırmak için yola çıktık. Amacımız, unutulmaya yüz tutmuş geleneksel lezzetleri günümüz sofralarına taşımak ve yerel ekonomiyi desteklemektir.
+                    </p>
+                    <p class="about-text">
+                        Her biri kendi yöresine ait özgün tatları, modern e-ticaret anlayışıyla buluşturuyoruz. Ürünlerimiz, doğallığından ödün vermeden, geleneksel yöntemlerle üretilmekte ve titizlikle paketlenerek kapınıza kadar gelmektedir.
+                    </p>
+                    
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <h3 class="feature-title">%100 Doğal</h3>
+                            <p class="feature-desc">Koruyucu ve katkı maddesi içermeyen ürünler</p>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <h3 class="feature-title">Hızlı Teslimat</h3>
+                            <p class="feature-desc">Siparişleriniz 1-3 iş günü içinde kapınızda</p>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3 class="feature-title">Güvenli Alışveriş</h3>
+                            <p class="feature-desc">%100 güvenli ödeme ve iade garantisi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="section" style="background: #f9f9f9;">
+            <div class="section-header">
+                <h2 class="section-title">Müşterilerimiz Ne Diyor?</h2>
+                <p class="section-subtitle">Binlerce mutlu müşterinin deneyimleri</p>
+            </div>
+            
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Antep baklavasını ilk defa bu kadar taze ve lezzetli yedim. Ürün paketlenmesi ve teslimatı mükemmeldi. Kesinlikle tavsiye ederim!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Ayşe Yılmaz" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Ayşe Yılmaz</h4>
+                            <span>İstanbul</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section" id="contact">
+            <div class="section-header">
+                <h2 class="section-title">İletişim</h2>
+                <p class="section-subtitle">Bize ulaşın, sorularınızı yanıtlayalım</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Adres</h3>
+                            <p>İstiklal Cad. No:123<br>Şehitkamil/Gaziantep</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Telefon</h3>
+                            <p>(0212) 123 45 67<br>0545 230 32 10 (WhatsApp)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                          <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>E-posta</h3>
+                            <p>info@yoresel.com<br>destek@yoresel.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Çalışma Saatleri</h3>
+                            <p>Pazartesi - Cumartesi<br>09:00 - 18:00</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Adınız Soyadınız</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="form-label">E-posta Adresiniz</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject" class="form-label">Konu</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" class="form-label">Mesajınız</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i> Mesajı Gönder
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== EKLENEN SAYFALAR ===== -->
+    <!-- Favorites Page (Hidden by default) -->
+    <section class="favorites-page page-hidden" id="favoritesPage">
+        <div class="favorites-container">
+            <div class="section-header">
+                <h2 class="section-title">Favorilerim</h2>
+                <p class="section-subtitle">Beğendiğiniz ürünler burada listelenir</p>
+            </div>
+            
+            <div class="favorites-grid" id="favoritesGrid">
+                <!-- Favorites will be loaded by JS -->
+            </div>
+            
+            <div class="empty-favorites" id="emptyFavorites" style="display: none;">
+                <div class="empty-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3 style="margin-bottom: 15px; color: var(--dark);">Favori Ürününüz Yok</h3>
+                <p style="color: var(--medium-gray); margin-bottom: 25px;">Beğendiğiniz ürünleri favorilere ekleyin, burada görüntüleyin.</p>
+                <button class="btn btn-primary" onclick="showMainPage()">
+                    <i class="fas fa-store"></i> Ürünlere Göz At
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Page (Hidden by default) -->
+    <section class="cart-page page-hidden" id="cartPage">
+        <div class="cart-container">
+            <div class="section-header">
+                <h2 class="section-title">Sepetim</h2>
+                <p class="section-subtitle">Sepetinizdeki ürünler</p>
+            </div>
+            
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be loaded by JS -->
+            </div>
+            
+            <div class="cart-summary" id="cartSummary" style="display: none;">
+                <div class="summary-row">
+                    <span>Ara Toplam:</span>
+                    <span id="subtotal">₺0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Kargo:</span>
+                    <span id="shipping">₺0.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Toplam:</span>
+                    <span id="total">₺0.00</span>
+                </div>
+                <button class="checkout-btn" id="checkoutBtn">
+                    <i class="fas fa-lock"></i> Güvenli Ödemeye Geç
+                </button>
+            </div>
+            
+            <div class="empty-cart" id="emptyCart">
+                <div class="empty-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h3 style="margin-bottom: 15px; color: var(--dark);">Sepetiniz Boş</h3>
+                <p style="color: var(--medium-gray); margin-bottom: 25px;">Sepetinize henüz ürün eklemediniz.</p>
+                <button class="btn btn-primary" onclick="showMainPage()">
+                    <i class="fas fa-store"></i> Alışverişe Başla
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth Page (Hidden by default) -->
+    <section class="auth-page page-hidden" id="authPage">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="auth-logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-store-alt"></i>
+                        </div>
+                        <span>Yöresel</span>
+                    </div>
+                    <h2 class="auth-title">Hoş Geldiniz</h2>
+                    <p class="auth-subtitle">Hesabınıza giriş yapın veya yeni hesap oluşturun</p>
+                </div>
+                
+                <div class="auth-body">
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" id="loginTab">Giriş Yap</button>
+                        <button class="auth-tab" id="registerTab">Kayıt Ol</button>
+                    </div>
+                        <div style="margin: 10px 0 20px; text-align: right;">
+                            <a href="admin.html" target="_blank" class="auth-link" style="font-weight:600;">Admin girişi</a>
+                        </div>
+                    
+                    <!-- Login Form -->
+                    <form id="loginForm" style="display: block;">
+                        <div class="social-auth">
+                            <button type="button" class="social-btn google" onclick="socialLogin('google')">
+                                <i class="fab fa-google"></i>
+                                Google ile Giriş Yap
+                            </button>
+                            
+                        </div>
+                        
+                        <div class="divider">
+                            <span>veya</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="loginEmail" class="form-label">E-posta Adresi</label>
+                            <input type="email" id="loginEmail" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="loginPassword" class="form-label">Şifre</label>
+                            <input type="password" id="loginPassword" class="form-control" required>
+                        </div>
+                        
+                        <div style="text-align: right; margin-bottom: 25px;">
+                            <a href="#" class="auth-link" onclick="showForgotPassword()">Şifremi Unuttum</a>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-sign-in-alt"></i> Giriş Yap
+                        </button>
+                        
+                        <div class="auth-footer">
+                            Hesabınız yok mu? <a href="#" class="auth-link" onclick="switchToRegister()">Kayıt Olun</a>
+                        </div>
+                    </form>
+                    
+                    <!-- Register Form -->
+                    <form id="registerForm" style="display: none;">
+                        <div class="social-auth">
+                            <button type="button" class="social-btn google" onclick="socialRegister('google')">
+                                <i class="fab fa-google"></i>
+                                Google ile Kayıt Ol
+                            </button>
+                            
+                        </div>
+                        
+                        <div class="divider">
+                            <span>veya</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="registerName" class="form-label">Ad Soyad</label>
+                            <input type="text" id="registerName" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="registerEmail" class="form-label">E-posta Adresi</label>
+                            <input type="email" id="registerEmail" class="form-control" required>
+                        </div>
+                        
+                        <div class="phone-auth">
+                            <select class="country-code">
+                                <option value="+90">+90 TR</option>
+                                <option value="+1">+1 US</option>
+                                <option value="+44">+44 UK</option>
+                                <option value="+49">+49 DE</option>
+                            </select>
+                            <input type="tel" id="registerPhone" class="form-control" placeholder="Telefon Numarası" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="registerPassword" class="form-label">Şifre</label>
+                            <input type="password" id="registerPassword" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="registerConfirmPassword" class="form-label">Şifre Tekrar</label>
+                            <input type="password" id="registerConfirmPassword" class="form-control" required>
+                        </div>
+                        
+                        <div style="margin-bottom: 25px;">
+                            <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" style="margin-top: 3px;" required>
+                                <span style="font-size: 0.9rem; color: var(--medium-gray);">
+                                    <a href="#" class="auth-link" onclick="showTerms()">Kullanım koşullarını</a> ve 
+                                    <a href="#" class="auth-link" onclick="showPrivacy()">gizlilik politikasını</a> okudum ve kabul ediyorum.
+                                </span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-user-plus"></i> Kayıt Ol
+                        </button>
+                        
+                        <div class="auth-footer">
+                            Zaten hesabınız var mı? <a href="#" class="auth-link" onclick="switchToLogin()">Giriş Yapın</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Dashboard Page (Hidden by default) -->
+    <section class="user-dashboard-page page-hidden" id="userDashboardPage">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h2 class="section-title">Hesabım</h2>
+                <button class="btn btn-outline" onclick="showMainPage()">
+                    <i class="fas fa-arrow-left"></i> Ana Sayfaya Dön
+                </button>
+            </div>
+            
+            <div class="dashboard-tabs">
+                <button class="dashboard-tab active" data-tab="profile">Profil</button>
+                <button class="dashboard-tab" data-tab="orders">Siparişlerim</button>
+                <button class="dashboard-tab" data-tab="addresses">Adreslerim</button>
+                <button class="dashboard-tab" data-tab="settings">Ayarlar</button>
+            </div>
+            
+            <!-- Profile Tab -->
+            <div class="dashboard-tab-content active" id="tabProfile">
+                <div class="dashboard-card">
+                    <h3>Profil Bilgilerim</h3>
+                    <form id="profileForm">
+                        <div class="form-group">
+                            <label for="profileName">Ad Soyad</label>
+                            <input type="text" id="profileName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileEmail">E-posta</label>
+                            <input type="email" id="profileEmail" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profilePhone">Telefon</label>
+                            <input type="tel" id="profilePhone" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Bilgileri Güncelle
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Orders Tab -->
+            <div class="dashboard-tab-content" id="tabOrders">
+                <div class="dashboard-card">
+                    <h3>Siparişlerim</h3>
+                    <div id="userOrdersList" class="orders-list">
+                        <p class="empty-message">Yükleniyor...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Addresses Tab -->
+            <div class="dashboard-tab-content" id="tabAddresses">
+                <div class="dashboard-card">
+                    <h3>Adreslerim</h3>
+                    <form id="addressForm">
+                        <div class="form-group">
+                            <label for="addressTitle">Adres Başlığı</label>
+                            <input type="text" id="addressTitle" class="form-control" placeholder="Ev, İş, vb." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="addressFull">Adres</label>
+                            <textarea id="addressFull" class="form-control" rows="4" required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="addressCity">Şehir</label>
+                                <input type="text" id="addressCity" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="addressPostalCode">Posta Kodu</label>
+                                <input type="text" id="addressPostalCode" class="form-control" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Adres Ekle
+                        </button>
+                    </form>
+                    <div id="addressesList" class="addresses-list" style="margin-top: 30px;">
+                        <!-- Addresses will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Settings Tab -->
+            <div class="dashboard-tab-content" id="tabSettings">
+                <div class="dashboard-card">
+                    <h3>Hesap Ayarları</h3>
+                    <form id="passwordForm">
+                        <div class="form-group">
+                            <label for="currentPassword">Mevcut Şifre</label>
+                            <input type="password" id="currentPassword" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">Yeni Şifre</label>
+                            <input type="password" id="newPassword" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Yeni Şifre Tekrar</label>
+                            <input type="password" id="confirmPassword" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-key"></i> Şifreyi Değiştir
+                        </button>
+                    </form>
+                    <div style="margin-top: 30px; padding-top: 30px; border-top: 1px solid var(--border-color);">
+                        <button class="btn btn-danger" onclick="logoutUser()">
+                            <i class="fas fa-sign-out-alt"></i> Çıkış Yap
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <div class="footer-logo">
+                    <div class="footer-logo-icon">
+                        <i class="fas fa-store-alt"></i>
+                    </div>
+                    <span>Yöresel</span>
+                </div>
+                <p class="footer-about">Türkiye'nin dört bir yanından özenle seçilmiş yöresel ürünler. Doğal, geleneksel ve lezzetli.</p>
+                
+                <div class="social-links">
+                    <a href="#" class="social-link" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-link" title="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://wa.me/905452303210" class="social-link" title="WhatsApp" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3 class="footer-title">Hızlı Bağlantılar</h3>
+                <ul class="footer-links">
+                    <li><a href="#home" onclick="scrollToSection('home')"><i class="fas fa-chevron-right"></i> Ana Sayfa</a></li>
+                    <li><a href="#regions" onclick="scrollToSection('regions')"><i class="fas fa-chevron-right"></i> Yöreler</a></li>
+                    <li><a href="#bestsellers" onclick="scrollToSection('bestsellers')"><i class="fas fa-chevron-right"></i> En Çok Satanlar</a></li>
+                    <li><a href="#products" onclick="scrollToSection('products')"><i class="fas fa-chevron-right"></i> Tüm Ürünler</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3 class="footer-title">Müşteri Hizmetleri</h3>
+                <ul class="footer-links">
+                    <li><a id="faqLink"><i class="fas fa-chevron-right"></i> Sıkça Sorulan Sorular</a></li>
+                    <li><a id="deliveryLink"><i class="fas fa-chevron-right"></i> Teslimat ve İade</a></li>
+                    <li><a id="privacyLink"><i class="fas fa-chevron-right"></i> Gizlilik Politikası</a></li>
+                    <li><a href="#contact" onclick="scrollToSection('contact')"><i class="fas fa-chevron-right"></i> İletişim</a></li>
+                    <li><a href="admin.html" target="_blank"><i class="fas fa-chevron-right"></i> Admin Panel</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3 class="footer-title">Bültenimize Katılın</h3>
+                <p style="color: #aaa; margin-bottom: 20px; font-size: 0.95rem;">Kampanyalarımızdan ve yeni ürünlerimizden haberdar olun.</p>
+                
+                <div class="newsletter-form">
+                    <input type="email" id="newsletterEmail" placeholder="E-posta adresiniz" style="width: 100%; padding: 12px 15px; border-radius: 8px; border: 1px solid #444; background: rgba(255,255,255,0.1); color: white; margin-bottom: 15px; font-family: 'Poppins', sans-serif;">
+                    <button class="btn btn-primary" style="width: 100%; padding: 12px;" onclick="subscribeNewsletter()">
+                        <i class="fas fa-envelope"></i> Abone Ol
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 Yöresel. Tüm hakları saklıdır. | WhatsApp: 0545 230 32 10</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="faqModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Sıkça Sorulan Sorular</h3>
+                <button class="close-modal" id="closeFaqModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="margin-bottom: 25px;">
+                    <h4 style="margin-bottom: 10px; color: var(--primary);">Siparişlerim ne zaman teslim edilir?</h4>
+                    <p style="color: var(--medium-gray);">Siparişleriniz 1-3 iş günü içinde kargoya verilir. Teslimat süresi adresinize göre değişiklik gösterebilir.</p>
+                </div>
+                <div style="margin-bottom: 25px;">
+                    <h4 style="margin-bottom: 10px; color: var(--primary);">Ücretsiz kargo şartı nedir?</h4>
+                    <p style="color: var(--medium-gray);">200 TL ve üzeri alışverişlerde kargo ücretsizdir.</p>
+                </div>
+                <div style="margin-bottom: 25px;">
+                    <h4 style="margin-bottom: 10px; color: var(--primary);">İade politikası nasıldır?</h4>
+                    <p style="color: var(--medium-gray);">Ürünlerinizde herhangi bir problem olması durumunda 14 gün içinde iade edebilirsiniz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="deliveryModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Teslimat ve İade</h3>
+                <button class="close-modal" id="closeDeliveryModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="margin-bottom: 25px;">
+                    <h4 style="margin-bottom: 10px; color: var(--primary);">Teslimat Bilgileri</h4>
+                    <p style="color: var(--medium-gray);">• Siparişler hafta içi 18:00'a kadar verilirse aynı gün kargoya verilir<br>
+                    • Teslimat süresi 1-3 iş günüdür<br>
+                    • 200 TL üzeri alışverişlerde kargo ücretsizdir<br>
+                    • Sipariş takibi için WhatsApp'tan ulaşabilirsiniz</p>
+                </div>
+                <div style="margin-bottom: 25px;">
+                    <h4 style="margin-bottom: 10px; color: var(--primary);">İade Koşulları</h4>
+                    <p style="color: var(--medium-gray);">• İade süresi 14 gündür<br>
+                    • Ürün orijinal ambalajında ve bozulmamış olmalıdır<br>
+                    • İade başvurularınız için WhatsApp hattımızdan iletişime geçin</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="privacyModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Gizlilik Politikası</h3>
+                <button class="close-modal" id="closePrivacyModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="margin-bottom: 25px;">
+                    <h4 style="margin-bottom: 10px; color: var(--primary);">Kişisel Verilerin Korunması</h4>
+                    <p style="color: var(--medium-gray);">Müşterilerimizin kişisel verileri 6698 sayılı KVKK kapsamında korunmaktadır. Verileriniz sadece sipariş ve teslimat süreçleri için kullanılmaktadır.</p>
+                </div>
+                <div style="margin-bottom: 25px;">
+                    <h4 style="margin-bottom: 10px; color: var(--primary);">Güvenli Ödeme</h4>
+                    <p style="color: var(--medium-gray);">Tüm ödeme işlemleri SSL sertifikası ile şifrelenmiştir. Kredi kartı bilgileriniz sistemimizde saklanmamaktadır.</p>
+                </div>
+                <div style="margin-bottom: 25px;">
+                    <h4 style="margin-bottom: 10px; color: var(--primary);">Çerez Politikası</h4>
+                    <p style="color: var(--medium-gray);">Web sitemiz kullanıcı deneyimini geliştirmek için çerezler kullanmaktadır. Sitemizi kullanarak çerez politikamızı kabul etmiş olursunuz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Buttons -->
+    <a href="https://wa.me/905452303210?text=Merhaba,%20Yöresel%20ürünleriniz%20hakkında%20bilgi%20almak%20istiyorum." 
+       class="whatsapp-float" 
+       target="_blank"
+       title="WhatsApp ile iletişime geçin">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+    <!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyA1VrERp5qiMjLUiLeCFxG9due3mOW-Vlk",
+    authDomain: "yoresel-c5e68.firebaseapp.com",
+    projectId: "yoresel-c5e68",
+    storageBucket: "yoresel-c5e68.firebasestorage.app",
+    messagingSenderId: "156580924460",
+    appId: "1:156580924460:web:3637acd63bdd62b64d1589",
+    measurementId: "G-9YQ88E67Z8"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+</script>
+
+    <script src="database.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

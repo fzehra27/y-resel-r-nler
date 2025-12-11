@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Yöresel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- Admin Login Page (Hidden after login) -->
+    <div class="admin-login" id="adminLogin">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="login-logo">
+                        <i class="fas fa-store-alt"></i>
+                        <span>Yöresel Admin</span>
+                    </div>
+                    <h2>Yönetici Girişi</h2>
+                    <p>Admin paneline erişmek için giriş yapın</p>
+                </div>
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <label for="adminEmail">E-posta veya Kullanıcı Adı</label>
+                        <input type="text" id="adminEmail" class="form-control" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword">Şifre</label>
+                        <input type="password" id="adminPassword" class="form-control" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> Giriş Yap
+                    </button>
+                    <div class="login-footer">
+                        <a href="index.html" class="back-link">
+                            <i class="fas fa-arrow-left"></i> Ana Sayfaya Dön
+                        </a>
+                    </div>
+                    <div class="login-info">
+                        <small>Varsayılan: admin@yoresel.com / admin123</small>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard (Hidden until login) -->
+    <div class="admin-dashboard" id="adminDashboard" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-store-alt"></i>
+                    <span>Yöresel</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="products">
+                    <i class="fas fa-box"></i>
+                    <span>Ürünler</span>
+                </a>
+                <a href="#" class="nav-item" data-page="orders">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Siparişler</span>
+                </a>
+                <a href="#" class="nav-item" data-page="users">
+                    <i class="fas fa-users"></i>
+                    <span>Kullanıcılar</span>
+                </a>
+                <a href="#" class="nav-item" data-page="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Ayarlar</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="index.html" class="back-to-site">
+                    <i class="fas fa-globe"></i>
+                    <span>Siteye Dön</span>
+                </a>
+                <button class="logout-btn" id="adminLogout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Çıkış Yap</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Top Bar -->
+            <header class="admin-header">
+                <div class="header-left">
+                    <h1 class="page-title" id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="admin-user">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="adminName">Yönetici</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Page -->
+            <div class="admin-page active" id="pageDashboard">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #3498db;">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="statUsers">0</h3>
+                            <p>Toplam Kullanıcı</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #2ecc71;">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="statProducts">0</h3>
+                            <p>Toplam Ürün</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #f39c12;">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="statOrders">0</h3>
+                            <p>Toplam Sipariş</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #e74c3c;">
+                            <i class="fas fa-lira-sign"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="statRevenue">₺0.00</h3>
+                            <p>Toplam Gelir</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Son Siparişler</h3>
+                            <a href="#" class="view-all" onclick="showPage('orders')">Tümünü Gör</a>
+                        </div>
+                        <div class="card-body">
+                            <div id="recentOrders" class="orders-list">
+                                <p class="empty-message">Yükleniyor...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Popüler Ürünler</h3>
+                            <a href="#" class="view-all" onclick="showPage('products')">Tümünü Gör</a>
+                        </div>
+                        <div class="card-body">
+                            <div id="popularProducts" class="products-list">
+                                <p class="empty-message">Yükleniyor...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Page -->
+            <div class="admin-page" id="pageProducts">
+                <div class="page-header">
+                    <h2>Ürün Yönetimi</h2>
+                    <button class="btn btn-primary" id="addProductBtn">
+                        <i class="fas fa-plus"></i> Yeni Ürün Ekle
+                    </button>
+                </div>
+                <div class="products-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Ürün Adı</th>
+                                <th>Yöre</th>
+                                <th>Fiyat</th>
+                                <th>Stok</th>
+                                <th>Durum</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <tr>
+                                <td colspan="7" class="text-center">Yükleniyor...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Orders Page -->
+            <div class="admin-page" id="pageOrders">
+                <div class="page-header">
+                    <h2>Sipariş Yönetimi</h2>
+                    <div class="filter-group">
+                        <select id="orderStatusFilter" class="form-control">
+                            <option value="all">Tüm Durumlar</option>
+                            <option value="pending">Beklemede</option>
+                            <option value="processing">İşleniyor</option>
+                            <option value="shipped">Kargoda</option>
+                            <option value="delivered">Teslim Edildi</option>
+                            <option value="cancelled">İptal Edildi</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="orders-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Sipariş No</th>
+                                <th>Müşteri</th>
+                                <th>Tarih</th>
+                                <th>Toplam</th>
+                                <th>Durum</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <tr>
+                                <td colspan="6" class="text-center">Yükleniyor...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Users Page -->
+            <div class="admin-page" id="pageUsers">
+                <div class="page-header">
+                    <h2>Kullanıcı Yönetimi</h2>
+                    <div class="search-group">
+                        <input type="text" id="userSearch" class="form-control" placeholder="Kullanıcı ara...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+                <div class="users-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Ad Soyad</th>
+                                <th>E-posta</th>
+                                <th>Telefon</th>
+                                <th>Kayıt Tarihi</th>
+                                <th>Durum</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr>
+                                <td colspan="7" class="text-center">Yükleniyor...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div class="admin-page" id="pageSettings">
+                <div class="page-header">
+                    <h2>Ayarlar</h2>
+                </div>
+                <div class="settings-container">
+                    <div class="settings-card">
+                        <h3>Genel Ayarlar</h3>
+                        <div class="form-group">
+                            <label>Site Adı</label>
+                            <input type="text" class="form-control" value="Yöresel" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>E-posta</label>
+                            <input type="email" class="form-control" value="info@yoresel.com" readonly>
+                        </div>
+                    </div>
+                    <div class="settings-card">
+                        <h3>Veritabanı İşlemleri</h3>
+                        <button class="btn btn-secondary" id="exportDataBtn">
+                            <i class="fas fa-download"></i> Verileri Dışa Aktar
+                        </button>
+                        <button class="btn btn-danger" id="clearDataBtn">
+                            <i class="fas fa-trash"></i> Tüm Verileri Temizle
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="productModalTitle">Yeni Ürün Ekle</h3>
+                <button class="close-modal" id="closeProductModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <input type="hidden" id="productId">
+                    <div class="form-group">
+                        <label for="productName">Ürün Adı *</label>
+                        <input type="text" id="productName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productRegion">Yöre *</label>
+                        <select id="productRegion" class="form-control" required>
+                            <option value="">Seçiniz</option>
+                            <option value="ege">Ege Bölgesi</option>
+                            <option value="karadeniz">Karadeniz Bölgesi</option>
+                            <option value="akdeniz">Akdeniz Bölgesi</option>
+                            <option value="marmara">Marmara Bölgesi</option>
+                            <option value="iç anadolu">İç Anadolu</option>
+                            <option value="doğu">Doğu Anadolu</option>
+                            <option value="güneydoğu">Güneydoğu Anadolu</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productPrice">Fiyat (₺) *</label>
+                            <input type="number" id="productPrice" class="form-control" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productStock">Stok *</label>
+                            <input type="number" id="productStock" class="form-control" min="0" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="productImage">Görsel Dosya Adı</label>
+                        <input type="text" id="productImage" class="form-control" placeholder="örnek: resimler/baklava.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label for="productDescription">Açıklama *</label>
+                        <textarea id="productDescription" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="productIsBestSeller">
+                                En Çok Satan
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label for="productBadge">Rozet</label>
+                            <input type="text" id="productBadge" class="form-control" placeholder="Çok Satan, Yeni, vb.">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" id="cancelProductBtn">İptal</button>
+                        <button type="submit" class="btn btn-primary">Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h3>Sipariş Detayları</h3>
+                <button class="close-modal" id="closeOrderModal">&times;</button>
+            </div>
+            <div class="modal-body" id="orderModalBody">
+                <!-- Order details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="database.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
+
